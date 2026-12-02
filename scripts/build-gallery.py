@@ -26,7 +26,7 @@ CATS = ['tint', 'wraps', 'ppf', 'detailing']
 IMG_EXT = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif'}
 VID_EXT = {'.mp4', '.mov', '.m4v', '.webm'}
 FULL_W, THUMB_W = 1600, 720
-VIDEO_MAX = 1280  # longest side in pixels
+VIDEO_MAX = 960  # longest side in pixels
 
 
 def slug(name):
@@ -99,7 +99,7 @@ def build_video(src, out_dir, base, cat):
                  f"'if(gt(iw,ih),-2,min({VIDEO_MAX},ih))'")
         subprocess.run(
             ['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-vf', scale,
-             '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+             '-c:v', 'libx264', '-preset', 'slow', '-crf', '29', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
              '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(mp4)], check=True)
         png = ffmpeg_png(['-ss', '1', '-i', str(mp4)]) or ffmpeg_png(['-i', str(mp4)])
         save_webp(Image.open(io.BytesIO(png)).convert('RGB'), poster, THUMB_W, 78)
