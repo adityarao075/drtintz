@@ -348,6 +348,7 @@ main > .page-hero:first-child, main > .section:first-child:not(.hero) { padding-
 .footer__brand p { margin-top: 18px; max-width: 340px; color: #9a9a9a; font-size: 15px; }
 .footer__contact { margin-top: 20px; display: grid; gap: 6px; font-size: 15px; color: #e1e1e1; }
 .footer__contact a:hover { color: var(--accent); }
+.footer__place { margin-top: 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9a9a9a; }
 .footer h4 { font-size: 20px; font-weight: 400; letter-spacing: -.01em; margin-bottom: 22px; }
 .footer__links { display: grid; gap: 13px; }
 .footer__links a { font-size: 17px; color: #9a9a9a; transition: color .2s; }

@@ -25,6 +25,7 @@ then visit http://localhost:8000.
 | `vercel.json` | Rewrites so `/book`, `/fall-special`, `/gallery` and `/thank-you` serve without `.html` (no redirects, so ad click IDs survive) |
 | `winter-special.html` (`/winter-special`) | Winter Special: $350 ceramic tint + 25% off detailing, Dec 2, 2026 to Jan 31, 2027. `/fall-special` redirects here from Dec 2 via a small dated script in its head |
 | `partnership.html` (`/partnership`) | Partner program page with an application form (FormSubmit to doctortintz@gmail.com) |
+| `marietta.html` (`/marietta`) | Marietta location page: address, phone, hours, map, services, areas served. Linked from the Marietta address in every footer |
 | `gallery.html` | Our Work gallery with Tint / Wraps / PPF / Detailing tabs and a lightbox (`js/gallery.js`, data in `js/gallery-data.js`) |
 | `privacy-policy.html`, `terms-and-conditions.html` | Legal pages |
 | `css/styles.css` | All styles (design tokens at the top under `:root`) |
@@ -34,7 +35,8 @@ then visit http://localhost:8000.
 
 ## Things to update before launch
 
-- **Stats banner** (`index.html`, `data-count` attributes): years of experience, review count, vehicles tinted, training hours are placeholders.
+- **Stats banner** (`index.html`): years of experience, review count, vehicles tinted, training hours are placeholders. Each number appears twice, in the `data-count` attribute (animation target) and as the visible text inside the span (what shows before the script runs); change both.
+- **Homepage promo** (`index.html`, `#winter-special` section and the pill in the hero): shows the current special and links to `/winter-special`. Update both when the promo rotates.
 - **Forms**: the Inquire modal and the contact page form post to FormSubmit (`https://formsubmit.co/doctortintz@gmail.com`), which relays each submission to that inbox. The very first submission triggers a one-time activation email to doctortintz@gmail.com; click the link in it once and all later submissions arrive normally. Submissions are sent in the background and the visitor is then taken to `thank-you.html`; if JavaScript is off, the form posts normally and FormSubmit redirects to the same page via the hidden `_next` field.
 - **Google tag**: every page's `<head>` carries the gtag.js snippet (Google Ads `AW-11164100481`, GA4 `G-PP5F7V0860`) with a cross-domain linker for `bookdoctortintz.com`. Keep every Book Appointment button a plain `<a href="https://bookdoctortintz.com">` link; pop-ups or scripted buttons break the booking attribution. The booking site must carry the matching linker line.
 - **Locations dropdown**: Atlanta (1996 Dekalb Ave NE, 30307) and Marietta (1905 Airport Industrial Park Dr SE, Suite A, 30060). The Marietta address came from public directory listings; confirm it.
