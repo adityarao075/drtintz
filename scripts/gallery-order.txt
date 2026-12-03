@@ -1,0 +1,86 @@
+# Gallery order: items listed here come first within their category, in this order.
+# One name per line, as it appears in assets/gallery/<category>/ without the extension.
+# Anything not listed follows in filename order. Re-run scripts/build-gallery.py after editing.
+
+# Tint
+img-9458
+186-wbns85-18
+183-wbns85-15
+img-9454
+187-wbns85-19
+177-wbns85-09
+img-9459
+115-dkx9vm-19
+img-1953
+178-wbns85-10
+img-9456
+img-9460
+img-9453
+184-wbns85-16
+181-wbns85-13
+176-wbns85-08
+182-wbns85-14
+157-v4sfvf-09
+img-9457
+img-9461
+180-wbns85-12
+img-9805
+img-9455
+img-2278
+img-1967
+179-wbns85-11
+img-0597
+img-2281
+img-0675
+171-wbns85-03
+148-v4sfvf-00
+140-jjhf3c-10
+113-dkx9vm-17
+139-jjhf3c-09
+167-v4sfvf-19
+154-v4sfvf-06
+img-0582
+162-v4sfvf-14
+133-jjhf3c-03
+147-jjhf3c-17
+img-2353
+120-ds2we9-04
+
+# Wraps
+img-1160
+img-2360
+img-0417
+
+# PPF
+168-wbns85-00
+166-v4sfvf-18
+100-dkx9vm-01
+
+# Detailing
+img-6410
+img-6373
+before-after-trunk
+img-4533
+img-0220
+img-0503
+img-4968
+img-7074-3
+img-2680
+img-2011
+img-5294
+img-0504
+img-4534
+img-5026
+img-4969
+img-7068-3
+img-5297
+img-0502
+img-5144
+img-5253
+img-5256
+img-4334
+img-2574
+img-7127
+img-2455
+img-7018
+img-4991

@@ -9,6 +9,9 @@ tint, wraps, ppf, detailing (that folder is git-ignored). Then run:
 It writes web-sized copies to assets/gallery/<category>/ and the item list
 to js/gallery-data.js, which gallery.html renders. Re-run after adding or
 removing files; outputs that are already up to date are skipped.
+
+Order within each category comes from scripts/gallery-order.txt: names listed
+there go first, in that order, and everything else follows by filename.
 """
 import io
 import json
@@ -22,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'gallery-src'
 OUT = ROOT / 'assets' / 'gallery'
 DATA = ROOT / 'js' / 'gallery-data.js'
+ORDER = ROOT / 'scripts' / 'gallery-order.txt'
 CATS = ['tint', 'wraps', 'ppf', 'detailing']
 IMG_EXT = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif'}
 VID_EXT = {'.mp4', '.mov', '.m4v', '.webm'}
@@ -109,14 +113,26 @@ def build_video(src, out_dir, base, cat):
             'thumb': f'assets/gallery/{cat}/{poster.name}', 'w': w, 'h': h, 'dur': round(dur)}
 
 
+def load_order():
+    """Names from gallery-order.txt mapped to their rank; unlisted items sort after them by name."""
+    if not ORDER.exists():
+        return {}
+    names = [ln.strip() for ln in ORDER.read_text(encoding='utf-8').splitlines()]
+    names = [n for n in names if n and not n.startswith('#')]
+    return {n: i for i, n in enumerate(names)}
+
+
 def build():
     items = []
+    order = load_order()
     for cat in CATS:
         src_dir, out_dir = SRC / cat, OUT / cat
         out_dir.mkdir(parents=True, exist_ok=True)
         if not src_dir.exists():
             continue
-        for src in sorted(src_dir.iterdir()):
+        srcs = [s for s in src_dir.iterdir() if s.is_file()]
+        srcs.sort(key=lambda s: (order.get(slug(s.stem), len(order)), s.name))
+        for src in srcs:
             ext = src.suffix.lower()
             base = slug(src.stem)
             if ext in IMG_EXT:

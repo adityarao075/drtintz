@@ -27,6 +27,46 @@
   });
   var cards = Array.prototype.slice.call(grid.children);
 
+  /* Layout ---------------------------------------------------------------
+     Cards go into the shortest column one at a time, so the best work (first
+     in the data) reads across the top row instead of down the first column.
+     "All" mixes the categories evenly, keeping each one's own order. */
+  var total = {}, seen = {};
+  items.forEach(function (it) { total[it.cat] = (total[it.cat] || 0) + 1; });
+  var mixed = cards.map(function (c, i) {
+    var cat = items[i].cat;
+    seen[cat] = (seen[cat] || 0) + 1;
+    return { card: c, key: (seen[cat] - 0.5) / total[cat], i: i };
+  }).sort(function (a, b) { return a.key - b.key || a.i - b.i; }).map(function (o) { return o.card; });
+
+  var current = 'all', shownCards = [];
+  function colCount() { return window.innerWidth <= 960 ? 2 : 3; }
+  function layout() {
+    var n = colCount(), cols = [], heights = [];
+    for (var k = 0; k < n; k++) {
+      var col = document.createElement('div');
+      col.className = 'ggrid__col';
+      cols.push(col); heights.push(0);
+    }
+    shownCards = (current === 'all' ? mixed : cards).filter(function (c) {
+      return current === 'all' || c.getAttribute('data-cat') === current;
+    });
+    cards.forEach(function (c) { c.hidden = shownCards.indexOf(c) < 0; });
+    shownCards.forEach(function (c) {
+      var it = items[+c.getAttribute('data-index')], best = 0;
+      for (var k = 1; k < n; k++) if (heights[k] < heights[best] - 0.001) best = k;
+      cols[best].appendChild(c);
+      heights[best] += it.h / it.w;
+    });
+    grid.innerHTML = '';
+    cols.forEach(function (col) { grid.appendChild(col); });
+    grid.setAttribute('data-cols', n);
+  }
+  var lastCols = colCount();
+  window.addEventListener('resize', function () {
+    if (colCount() !== lastCols) { lastCols = colCount(); layout(); }
+  });
+
   /* Tabs ----------------------------------------------------------------- */
   function setFilter(cat, pushHash) {
     if (CATS.indexOf(cat) < 0) cat = 'all';
@@ -35,13 +75,9 @@
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', String(on));
     });
-    var shown = 0;
-    cards.forEach(function (c) {
-      var show = cat === 'all' || c.getAttribute('data-cat') === cat;
-      c.hidden = !show;
-      if (show) shown++;
-    });
-    if (empty) empty.hidden = shown > 0;
+    current = cat;
+    layout();
+    if (empty) empty.hidden = shownCards.length > 0;
     if (pushHash) history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
   }
   tabs.forEach(function (t) {
@@ -60,7 +96,7 @@
   var openIndex = -1, lastFocus = null;
 
   function visibleIndexes() {
-    return cards.filter(function (c) { return !c.hidden; }).map(function (c) { return +c.getAttribute('data-index'); });
+    return shownCards.map(function (c) { return +c.getAttribute('data-index'); });
   }
   function render(i) {
     var it = items[i];
